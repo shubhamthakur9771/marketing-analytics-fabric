@@ -1,0 +1,14 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+	annotation PBI_QueryOrder = ["fact_contact", "dim_segment", "dim_month", "dq_summary"]
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table fact_contact
+ref table dim_segment
+ref table dim_month
+ref table dq_summary

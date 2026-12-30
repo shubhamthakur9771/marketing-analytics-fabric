@@ -1,0 +1,185 @@
+table fact_contact
+	lineageTag: a0a33ebf-1041-4a23-b28b-5ee3b8f4a78c
+	column contact_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd50b541-76e4-4efe-8586-aeb80c2e2b74
+		summarizeBy: none
+		sourceColumn: contact_id
+		annotation SummarizationSetBy = Automatic
+	column segment_key
+		dataType: string
+		isHidden
+		lineageTag: 154d00c3-377b-4544-9122-beaf5265d1b5
+		summarizeBy: none
+		sourceColumn: segment_key
+		annotation SummarizationSetBy = Automatic
+	column month_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c580c4fb-b19e-443b-a5f5-75b4845d419f
+		summarizeBy: none
+		sourceColumn: month_no
+		annotation SummarizationSetBy = Automatic
+	column day_of_week
+		dataType: string
+		lineageTag: 57db602a-51de-4480-b513-cd255cf6c392
+		summarizeBy: none
+		sourceColumn: day_of_week
+		annotation SummarizationSetBy = Automatic
+	column contact_type
+		dataType: string
+		lineageTag: 1f1442bc-25f3-44f1-8da1-bb7a24f46f32
+		summarizeBy: none
+		sourceColumn: contact_type
+		annotation SummarizationSetBy = Automatic
+	column calls_this_campaign
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 00e2fcb9-72ef-4460-add2-14623a0d8af1
+		summarizeBy: none
+		sourceColumn: calls_this_campaign
+		annotation SummarizationSetBy = Automatic
+	column previous_contacts
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a28feeb2-793c-4511-8a02-aeae037bc2d8
+		summarizeBy: none
+		sourceColumn: previous_contacts
+		annotation SummarizationSetBy = Automatic
+	column previous_outcome
+		dataType: string
+		lineageTag: c0f368dd-401f-46e4-a9cb-c61eb47c5b88
+		summarizeBy: none
+		sourceColumn: previous_outcome
+		annotation SummarizationSetBy = Automatic
+	column previously_contacted
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e6af597d-7c1e-4d38-844f-896419f64877
+		summarizeBy: none
+		sourceColumn: previously_contacted
+		annotation SummarizationSetBy = Automatic
+	column duration_sec
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 28d87153-c4e4-4ac9-bd28-469a11433f9f
+		summarizeBy: none
+		sourceColumn: duration_sec
+		annotation SummarizationSetBy = Automatic
+	column credit_default
+		dataType: string
+		lineageTag: a54a48df-2a09-4082-95ea-a929ffb043bc
+		summarizeBy: none
+		sourceColumn: credit_default
+		annotation SummarizationSetBy = Automatic
+	column housing_loan
+		dataType: string
+		lineageTag: 56e48745-0512-44d4-a32c-c95bb6ec7625
+		summarizeBy: none
+		sourceColumn: housing_loan
+		annotation SummarizationSetBy = Automatic
+	column personal_loan
+		dataType: string
+		lineageTag: 45cccc4a-c04a-4d43-950f-ff39f5eaf530
+		summarizeBy: none
+		sourceColumn: personal_loan
+		annotation SummarizationSetBy = Automatic
+	column emp_var_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1ab637e1-bcff-4f1c-b24a-97ce85aee5a7
+		summarizeBy: none
+		sourceColumn: emp_var_rate
+		annotation SummarizationSetBy = Automatic
+	column euribor3m
+		dataType: double
+		formatString: 0.000
+		lineageTag: 785dc590-827c-416b-b523-d8eb38891e58
+		summarizeBy: none
+		sourceColumn: euribor3m
+		annotation SummarizationSetBy = Automatic
+	column subscribed
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8fa49855-7acc-4059-9156-c6562e65d1d8
+		summarizeBy: none
+		sourceColumn: subscribed
+		annotation SummarizationSetBy = Automatic
+	column call_cost
+		dataType: double
+		formatString: #,##0
+		lineageTag: c70f1372-0e0a-4aca-a920-8611e49bd4db
+		summarizeBy: none
+		sourceColumn: call_cost
+		annotation SummarizationSetBy = Automatic
+	column subscription_value
+		dataType: double
+		formatString: #,##0
+		lineageTag: 9ddb2c2e-bdad-4f87-a66c-63d6f9d03f6d
+		summarizeBy: none
+		sourceColumn: subscription_value
+		annotation SummarizationSetBy = Automatic
+	measure 'Contacts' = COUNTROWS ( fact_contact )
+		formatString: #,##0
+		lineageTag: 3ebb5f20-91df-4623-88ca-7bd58741d8c0
+	measure 'Subscriptions' = SUM ( fact_contact[subscribed] )
+		formatString: #,##0
+		lineageTag: d1eeeb6d-1319-4b89-88be-d0f2de46cb4e
+	measure 'Conversion Rate %' = DIVIDE ( [Subscriptions], [Contacts] )
+		formatString: 0.00%
+		lineageTag: 984f0e16-eca7-4203-a00f-80531bd39c7e
+	measure 'Total Calls' = SUM ( fact_contact[calls_this_campaign] )
+		formatString: #,##0
+		lineageTag: fa6f3dc7-dc7b-4f3d-955d-cdd23c64ae8d
+	measure 'Calls per Contact' = DIVIDE ( [Total Calls], [Contacts] )
+		formatString: 0.00
+		lineageTag: 290e0d4a-3da4-4933-b3f0-83650b1d8a72
+	measure 'Call Cost' = SUM ( fact_contact[call_cost] )
+		formatString: #,##0
+		lineageTag: e88b0185-c1ea-4921-990c-8fb27a9f1a56
+	measure 'Subscription Value' = SUM ( fact_contact[subscription_value] )
+		formatString: #,##0
+		lineageTag: 51028d3f-43c3-45a5-b6a3-6674c11bd9fc
+	measure 'Net Value' = [Subscription Value] - [Call Cost]
+		formatString: #,##0
+		lineageTag: f4c53418-efa5-4971-bf98-a9318075e9a1
+	measure 'ROI %' = DIVIDE ( [Net Value], [Call Cost] )
+		formatString: 0.00%
+		lineageTag: a33fa303-825d-439f-ab53-4cb78fa01364
+	measure 'Cost per Subscription' = DIVIDE ( [Call Cost], [Subscriptions] )
+		formatString: #,##0.00
+		lineageTag: c3e26072-d94e-4b6a-b06c-38ba492eb205
+	measure 'Overall Conversion %' = CALCULATE ( [Conversion Rate %], REMOVEFILTERS () )
+		formatString: 0.00%
+		lineageTag: 9bd7f970-4e1c-4fdf-8b46-4fa9b6c1c1dd
+	measure 'Conversion Lift' = DIVIDE ( [Conversion Rate %], [Overall Conversion %] )
+		formatString: 0.00
+		lineageTag: 54d458dd-1ce4-4a0d-adb6-3073c00adc3e
+	measure 'Previously Contacted' = SUM ( fact_contact[previously_contacted] )
+		formatString: #,##0
+		lineageTag: b373c6bd-5c59-4748-81b8-ac0bc227e7e6
+	measure 'Avg Previous Contacts' = AVERAGE ( fact_contact[previous_contacts] )
+		formatString: 0.00
+		lineageTag: 8123b67d-d9e6-4d9f-bc29-f86a4abb6126
+	measure 'Avg Duration Min' = DIVIDE ( AVERAGE ( fact_contact[duration_sec] ), 60 )
+		formatString: 0.00
+		lineageTag: c1638050-486e-4062-8ce0-d6b86acf95c6
+	measure 'Target Segment' = IF ( [Contacts] >= 200 && [Conversion Lift] >= 1.2 && [Net Value] > 0, "Call", "Review" )
+		lineageTag: daedd1cf-6044-4a45-8f8e-a623b4858344
+	measure 'Priority Contacts' = SUMX ( VALUES ( dim_segment[segment_key] ), IF ( [Conversion Lift] >= 1.2, [Contacts] ) )
+		formatString: #,##0
+		lineageTag: 915cbce6-f3d1-43f8-8874-1bde0676a141
+	measure 'Share Of Total Contacts %' = DIVIDE ( [Contacts], CALCULATE ( [Contacts], ALLSELECTED () ) )
+		formatString: 0.00%
+		lineageTag: 915312ad-fcb9-482b-809c-a7b435d42226
+	partition fact_contact = m
+		mode: import
+		source =
+			let
+				Source = Sql.Database(SqlEndpointServer, LakehouseDatabase),
+				Table = Source{[Schema = SchemaName, Item = "fact_contact"]}[Data]
+			in
+				Table

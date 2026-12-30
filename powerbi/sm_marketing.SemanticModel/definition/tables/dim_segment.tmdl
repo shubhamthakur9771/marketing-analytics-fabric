@@ -1,0 +1,41 @@
+table dim_segment
+	lineageTag: 5fc679f7-0760-433b-a0e6-c6992b50540c
+	column segment_key
+		dataType: string
+		isHidden
+		lineageTag: 6e039574-4622-4319-aa5a-db66ab1a97a7
+		summarizeBy: none
+		sourceColumn: segment_key
+		annotation SummarizationSetBy = Automatic
+	column age_group
+		dataType: string
+		lineageTag: 4896006f-d683-4481-8d51-8e49f2c7b808
+		summarizeBy: none
+		sourceColumn: age_group
+		annotation SummarizationSetBy = Automatic
+	column job
+		dataType: string
+		lineageTag: 37ca71c2-ba18-4472-953a-6876e0e9b51a
+		summarizeBy: none
+		sourceColumn: job
+		annotation SummarizationSetBy = Automatic
+	column marital
+		dataType: string
+		lineageTag: be9944fe-f8bf-4557-8f3c-a8eed880ecac
+		summarizeBy: none
+		sourceColumn: marital
+		annotation SummarizationSetBy = Automatic
+	column education
+		dataType: string
+		lineageTag: 43d7d1af-a482-4bf7-bfc0-73ca22feb3fa
+		summarizeBy: none
+		sourceColumn: education
+		annotation SummarizationSetBy = Automatic
+	partition dim_segment = m
+		mode: import
+		source =
+			let
+				Source = Sql.Database(SqlEndpointServer, LakehouseDatabase),
+				Table = Source{[Schema = SchemaName, Item = "dim_segment"]}[Data]
+			in
+				Table

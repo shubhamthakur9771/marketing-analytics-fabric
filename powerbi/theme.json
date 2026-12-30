@@ -1,0 +1,33 @@
+{
+  "name": "Marketing Emerald Charcoal",
+  "dataColors": [
+    "#059669",
+    "#F59E0B",
+    "#10B981",
+    "#E11D48",
+    "#064E3B",
+    "#64748B",
+    "#1F2937",
+    "#34D399"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#064E3B",
+  "good": "#059669",
+  "neutral": "#F59E0B",
+  "bad": "#E11D48",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24
+    }
+  }
+}

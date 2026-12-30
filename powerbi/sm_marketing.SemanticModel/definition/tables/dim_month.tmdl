@@ -1,0 +1,25 @@
+table dim_month
+	lineageTag: 33b1e30b-cded-48b9-809f-01c884af41e4
+	column month_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a3412b02-8763-46cd-8055-993017d8f411
+		summarizeBy: none
+		sourceColumn: month_no
+		annotation SummarizationSetBy = Automatic
+	column month_name
+		dataType: string
+		lineageTag: 41663a8b-5ed6-4526-9677-a310a320dbdf
+		summarizeBy: none
+		sortByColumn: month_no
+		sourceColumn: month_name
+		annotation SummarizationSetBy = Automatic
+	partition dim_month = m
+		mode: import
+		source =
+			let
+				Source = Sql.Database(SqlEndpointServer, LakehouseDatabase),
+				Table = Source{[Schema = SchemaName, Item = "dim_month"]}[Data]
+			in
+				Table

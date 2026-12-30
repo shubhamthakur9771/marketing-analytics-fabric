@@ -1,0 +1,11 @@
+expression SqlEndpointServer = "REPLACE_WITH_SQL_ENDPOINT_SERVER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a6687892-b16b-4df1-9fc2-a8148f2efd19
+	annotation PBI_ResultType = Text
+
+expression LakehouseDatabase = "lh_marketing" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 003e6ad5-1c27-4485-8074-69f38ef2697f
+	annotation PBI_ResultType = Text
+
+expression SchemaName = "dbo" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c403606f-5a5c-4c9a-a9b7-5615b05c114f
+	annotation PBI_ResultType = Text

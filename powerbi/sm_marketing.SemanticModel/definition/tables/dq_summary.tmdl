@@ -1,0 +1,29 @@
+table dq_summary
+	lineageTag: e6e74447-cbb5-4a1d-8a11-9fb97ad9a0c5
+	column status
+		dataType: string
+		lineageTag: 66875f6d-884f-4002-b69a-ec9ef98c1cd7
+		summarizeBy: none
+		sourceColumn: status
+		annotation SummarizationSetBy = Automatic
+	column row_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 310be6ed-8df2-4791-987b-630e0ecfcb2a
+		summarizeBy: none
+		sourceColumn: row_count
+		annotation SummarizationSetBy = Automatic
+	measure 'Accepted Rows' = CALCULATE ( SUM ( dq_summary[row_count] ), dq_summary[status] = "Accepted" )
+		formatString: #,##0
+		lineageTag: 7a5fedd1-2aff-4281-a015-fcb9a8c882e7
+	measure 'Rejected Rows' = CALCULATE ( SUM ( dq_summary[row_count] ), dq_summary[status] = "Rejected" )
+		formatString: #,##0
+		lineageTag: f3cdf16c-034d-48ce-a177-76602262e240
+	partition dq_summary = m
+		mode: import
+		source =
+			let
+				Source = Sql.Database(SqlEndpointServer, LakehouseDatabase),
+				Table = Source{[Schema = SchemaName, Item = "dq_summary"]}[Data]
+			in
+				Table

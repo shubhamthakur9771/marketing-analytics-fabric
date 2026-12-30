@@ -1,0 +1,7 @@
+relationship f2dc114e-a45c-4191-9b6c-c028b2ed890e
+	fromColumn: fact_contact.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship 847e9c33-58ab-4e5a-b7b5-91b434a5a5b8
+	fromColumn: fact_contact.month_no
+	toColumn: dim_month.month_no
