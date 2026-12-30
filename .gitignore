@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+# Secrets and local data
+.env
+*.env
+data/
+
+# Power BI local files
+*.pbix
+.pbi/
+
+# Local editor and OS files
+.vscode/
+.DS_Store
+logs/
