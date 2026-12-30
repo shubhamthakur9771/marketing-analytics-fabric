@@ -12,7 +12,8 @@ to stop calling, and whom to call next.**
 [![Data Pipeline](https://img.shields.io/badge/Data_Pipeline-Orchestration-7C3AED?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview)
 [![PySpark](https://img.shields.io/badge/PySpark-Notebooks-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)](https://spark.apache.org/docs/latest/api/python/)
 [![Delta Lake](https://img.shields.io/badge/Delta_Lake-Medallion_Tables-00ADD8?style=for-the-badge)](https://delta.io/)
-[![Direct Lake](https://img.shields.io/badge/Direct_Lake-Semantic_Model-312E81?style=for-the-badge&logo=powerbi&logoColor=white)](https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview)
+[![Import Semantic Model](https://img.shields.io/badge/Import-Semantic_Model-064E3B?style=for-the-badge&logo=powerbi&logoColor=white)](https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand)
+[![SQL Analytics Endpoint](https://img.shields.io/badge/SQL_Analytics_Endpoint-Gold_Tables-059669?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint)
 [![Power BI](https://img.shields.io/badge/Power_BI-6_Pages-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://learn.microsoft.com/en-us/power-bi/)
 [![DAX](https://img.shields.io/badge/DAX-20_Measures-F59E0B?style=for-the-badge&logo=powerbi&logoColor=black)](https://learn.microsoft.com/en-us/dax/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://docs.python.org/3/)
@@ -42,27 +43,28 @@ to stop calling, and whom to call next.**
 ## 🚦 Project status — read this first
 
 This README is honest about what is **verified done** and what is **still pending**.
-Nothing below claims a report, screenshot or GitHub push that has not happened yet.
+GitHub push and report publish have happened; only real screenshots and pipeline Copy rerun proof remain pending.
 
 | Stage | Status | Evidence / next step |
 |---|---|---|
 | Fabric trial capacity (Central India, ~60 days) | ✅ Done | Activated 30 Dec 2026, runs to about 28 Feb 2027 |
 | Workspace `ws-marketing` on trial capacity | ✅ Done | Created 30 Dec 2026 |
 | Lakehouse `lh_marketing`, schemas **off** | ✅ Done | `Files/landing`, `Files/reference` created |
-| Raw data landed | ✅ Done | `bank-additional-full.csv` in `Files/landing`; `assumptions.csv` manually uploaded to `Files/reference` |
+| Raw data landed | ✅ Done | `bank-additional-full.csv` in `Files/landing`; `assumptions.csv` first manually uploaded to `Files/reference`, now copied by pipeline Copy activity from GitHub |
 | Local repo scaffold (`uv`, Python 3.12) | ✅ Done | Phase 1 commit `e452ed1` |
 | Bronze notebook | ✅ Verified | `rows 41188`, `columns 21` → `bronze_bank` |
 | Silver notebook + quarantine | ✅ Verified | `accepted 41188`, `rejected 0` → `silver_bank`, `quarantine_bank` |
 | Gold star schema | ✅ Verified | `dim_segment 926`, `dim_month 12`, `fact_contact 41188`, `dq_summary 2` |
-| Pipeline `pl_marketing` (Bronze → Silver → Gold) | ✅ Succeeded | After high-concurrency session tag `marketing_medallion` fix |
-| Direct Lake semantic model `sm_marketing` | ✅ Verified | 4 Gold tables, relationships active, month sort set |
+| Pipeline `pl_marketing` (Copy → Bronze → Silver → Gold) | ✅ Implemented | Notebook pipeline succeeded after high-concurrency session tag `marketing_medallion`; Copy activity added 31 Dec 2026, full rerun screenshot/proof pending |
+| Import semantic model `sm_marketing` | ✅ Verified | Final v3 PBIP imports 4 Gold tables from Lakehouse SQL analytics endpoint; relationships active, month sort set |
 | DAX measures (20) | ✅ Done | In PBIP semantic model; spec in [docs/DAX_MEASURES.md](docs/DAX_MEASURES.md) |
 | Power BI report (6 pages) | ✅ Published | Desktop refresh verified; published to `ws-marketing` and Data Engineering Portfolio P4 |
-| Pipeline Copy from GitHub raw URL | ⏳ Pending | Add after GitHub push, then rerun full pipeline |
+| Pipeline Copy from GitHub raw URL | ✅ Implemented | HTTP raw `config/assumptions.csv` → Lakehouse `Files/reference/assumptions.csv` → On success → bronze; rerun green screenshot pending |
 | Screenshots | ⏳ Real capture pending | Schematic previews included; exact real filenames in [docs/screenshots/README.md](docs/screenshots/README.md) |
-| GitHub push `marketing-analytics-fabric` | ⏳ Pending | Push deferred by owner; exact commands in rebuild guide |
+| GitHub push `marketing-analytics-fabric` | ✅ Done | Public repo [github.com/shubhamthakur9771/marketing-analytics-fabric](https://github.com/shubhamthakur9771/marketing-analytics-fabric), 4 commits before this final docs commit, HEAD `335cbe1`; raw assumptions verified |
+| Local phasewise commits | ✅ Done | Phase 1 `e452ed1`, Phase 2 `b5e55c1`, Phase 3 `4d81442`, Phase 4 `335cbe1`; Phase 5 final docs commit follows this correction |
 
-> ⏰ **Trial clock:** finish DAX, report and screenshots well before the Fabric
+> ⏰ **Trial clock:** DAX and report are done. Capture real screenshots well before the Fabric
 > trial ends (about 28 Feb 2027). Screenshots are the portfolio proof after
 > trial capacity is gone.
 
@@ -92,9 +94,9 @@ Nothing below claims a report, screenshot or GitHub push that has not happened y
 [Fabric trial + workspace](PROJECT_DOCUMENTATION.md#stage-3--fabric-trial-workspace-and-lakehouse) ·
 [Notebooks](PROJECT_DOCUMENTATION.md#stage-5--bronze-notebook) ·
 [Pipeline](PROJECT_DOCUMENTATION.md#stage-8--data-pipeline-pl_marketing) ·
-[Semantic model](PROJECT_DOCUMENTATION.md#stage-9--direct-lake-semantic-model-sm_marketing) ·
-[DAX](PROJECT_DOCUMENTATION.md#stage-10--dax-measures-pending-creation) ·
-[Report](PROJECT_DOCUMENTATION.md#stage-11--power-bi-report-pending-build) ·
+[Semantic model](PROJECT_DOCUMENTATION.md#stage-9--semantic-model-sm_marketing) ·
+[DAX](PROJECT_DOCUMENTATION.md#stage-10--dax-measures) ·
+[Report](PROJECT_DOCUMENTATION.md#stage-11--power-bi-report) ·
 [GitHub push](PROJECT_DOCUMENTATION.md#stage-13--github-push-and-pipeline-copy-activity) ·
 [Troubleshooting](PROJECT_DOCUMENTATION.md#troubleshooting--real-issues-hit-in-this-build)
 
@@ -115,7 +117,7 @@ confidence:
 
 **The solution:** one Fabric workspace where raw contacts land in a Lakehouse,
 move through Bronze → Silver → Gold medallion layers with quarantine-based
-data quality, feed a Direct Lake semantic model, and end in a five-page
+data quality, feed an Import semantic model from the Lakehouse SQL analytics endpoint, and end in a six-page
 Power BI report built for decisions — not just charts.
 
 ### Key findings from the data (verified checks)
@@ -144,7 +146,7 @@ Power BI report built for decisions — not just charts.
 ## 🏆 Highlights
 
 - 🧵 **Pure Microsoft Fabric, end to end** — Lakehouse, Data pipeline,
-  PySpark notebooks, Direct Lake semantic model and Power BI in one SaaS
+  PySpark notebooks, SQL analytics endpoint, Import semantic model and Power BI
   workspace. No separate storage account, cluster or linked-service plumbing.
 - 🥉🥈🥇 **Complete medallion architecture** — raw Bronze, typed/validated
   Silver with quarantine, business-ready Gold star schema.
@@ -152,9 +154,8 @@ Power BI report built for decisions — not just charts.
   never silently dropped; `dq_summary` feeds a Data Quality report page.
 - ⭐ **Star schema done properly** — `fact_contact` + `dim_segment` +
   `dim_month`, hashed segment key, month sort dimension, join row-count assert.
-- ⚡ **Direct Lake reporting** — Power BI reads Delta tables directly from
-  OneLake. No Import copy, no scheduled dataset refresh to babysit.
-- 🔁 **Orchestrated pipeline** — `pl_marketing` runs Bronze → Silver → Gold
+- ⚡ **Reliable Import reporting** — final PBIP imports Gold tables from the Lakehouse SQL analytics endpoint with Desktop-configured `Sql.Database` parameters, refreshed in Desktop/Service. Direct Lake was explored first and abandoned after Desktop parameter/query errors; it is not claimed for the final report.
+- 🔁 **Orchestrated pipeline** — `pl_marketing` copies assumptions from GitHub, then runs Bronze → Silver → Gold
   on success dependencies, sharing one Spark session via high-concurrency
   session tag after real capacity throttling was diagnosed and fixed.
 - 🧮 **20 DAX measures specified with formats and expected values** —
@@ -172,31 +173,33 @@ Power BI report built for decisions — not just charts.
 
 ```mermaid
 flowchart LR
-    A["UCI Bank Marketing<br/>bank-additional-full.csv<br/>41,188 rows x 21 cols, semicolon"] -->|"manual upload today<br/>Files/landing"| LH
-    B["config/assumptions.csv<br/>illustrative cost/value"] -->|"manual upload today<br/>GitHub Copy after push"| LH
+    A["UCI Bank Marketing<br/>bank-additional-full.csv<br/>41,188 rows x 21 cols, semicolon"] -->|"manual upload<br/>Files/landing"| LH
+    B["config/assumptions.csv<br/>illustrative cost/value"] -->|"pipeline Copy activity<br/>GitHub raw URL"| LH
     subgraph WS["Fabric workspace: ws-marketing (trial capacity, Central India)"]
         LH["Lakehouse lh_marketing<br/>OneLake Files + Delta Tables<br/>schemas OFF"]
         LH --> BR["01_bronze<br/>bronze_bank"]
         BR --> SI["02_silver<br/>silver_bank + quarantine_bank"]
         SI --> GO["03_gold<br/>fact_contact, dim_segment<br/>dim_month, dq_summary"]
-        PL["Data pipeline pl_marketing<br/>bronze -> silver -> gold<br/>session tag marketing_medallion"] -.->|"orchestrates"| BR
+        PL["Data pipeline pl_marketing<br/>copy -> bronze -> silver -> gold<br/>session tag marketing_medallion"] -.->|"orchestrates"| BR
         PL -.-> SI
         PL -.-> GO
-        GO --> SM["Direct Lake semantic model<br/>sm_marketing<br/>relationships + 20 DAX measures"]
-        SM --> RPT["Power BI report<br/>Marketing Campaign Analytics<br/>5 pages, Emerald/Charcoal theme"]
+        GO --> SQLEP["SQL analytics endpoint<br/>lh_marketing Gold tables"]
+        SQLEP --> SM["Import semantic model<br/>sm_marketing<br/>Sql.Database parameters + 20 DAX measures"]
+        SM --> RPT["Power BI report<br/>Marketing Campaign Analytics<br/>6 pages, Emerald/Charcoal theme"]
     end
-    GH["GitHub repo<br/>marketing-analytics-fabric<br/>notebooks, config, docs, theme"] -.->|"raw URL Copy activity<br/>pending push"| B
+    GH["GitHub repo<br/>marketing-analytics-fabric<br/>notebooks, config, docs, theme"] -.->|"raw URL Copy activity<br/>implemented"| B
 ```
 
 ```text
-CSV upload + assumptions.csv
+CSV upload to landing + GitHub assumptions.csv Copy to reference
   -> Lakehouse Files (landing / reference)
   -> 01_bronze  -> bronze_bank
   -> 02_silver  -> silver_bank + quarantine_bank
   -> 03_gold    -> fact_contact + dim_segment + dim_month + dq_summary
-  -> Direct Lake semantic model sm_marketing
-  -> Power BI report (5 pages)
-Pipeline pl_marketing orchestrates the three notebooks.
+  -> SQL analytics endpoint Gold tables
+  -> Import semantic model sm_marketing (Sql.Database parameters)
+  -> Power BI report (6 pages)
+Pipeline pl_marketing orchestrates Copy + three notebooks.
 ```
 
 ### Data flow in one breath
@@ -205,7 +208,7 @@ Pipeline pl_marketing orchestrates the three notebooks.
 2. Bronze stores the file faithfully as a Delta table.
 3. Silver types, validates and splits good rows from quarantine.
 4. Gold builds the star schema and illustrative cost/value columns.
-5. Direct Lake exposes Gold to Power BI without copying data.
+5. SQL analytics endpoint exposes Gold; final semantic model imports it with `Sql.Database(SqlEndpointServer, LakehouseDatabase)` parameters.
 6. The report answers: who responds, what effort costs, whom to call next.
 
 ---
@@ -223,14 +226,14 @@ ideas — packaged as one SaaS workspace instead of separate Azure resources.
 | ADLS containers/folders + Delta tables | **Lakehouse** `lh_marketing` | `Files` = folders like ADLS; `Tables` = Delta tables |
 | Synapse serverless SQL view | **SQL analytics endpoint** | Auto-created read-only SQL view over Lakehouse Tables |
 | ADF pipeline | **Data pipeline** `pl_marketing` | Orchestrates notebook activities with success dependencies |
-| ADF Copy activity | **Copy data activity** | Will copy `assumptions.csv` from GitHub raw URL after push |
+| ADF Copy activity | **Copy data activity** | Copies `assumptions.csv` from GitHub raw URL to `Files/reference` |
 | ADF linked service | **Connection** | Fabric name for a saved external connection |
 | ADF Databricks Notebook activity | **Notebook activity** | Runs one Fabric notebook from the pipeline |
 | ADF trigger / schedule | **Pipeline schedule** | Demo schedule, switched off after proof to save capacity |
 | Databricks PySpark notebook | **Fabric notebook** | `spark` ready-made; attached lakehouse is default storage |
 | Unity Catalog / Purview catalog | **OneLake catalog** | Browse lakehouses, tables, models across workspaces |
-| Power BI dataset (Import) | **Direct Lake semantic model** | Reads Delta directly; no import copy or refresh schedule |
-| Power BI dataset (DirectQuery) | — different — | DirectQuery queries source per click; Direct Lake loads Delta columns into the engine on demand, fast like Import |
+| Power BI dataset (Import) | **Import semantic model** | Final route: imports Gold from SQL analytics endpoint; manual Desktop/Service refresh |
+| Power BI dataset (DirectQuery / Direct Lake) | — explored, not final — | Direct Lake original model was explored; parameterized PBIP errors led to reliable Import v3. Direct Lake remains optional future revisit, not final claim |
 
 **Why a separate workspace?** Fabric items need Fabric capacity. Putting this
 project in its own trial-capacity workspace keeps earlier portfolio projects
@@ -238,7 +241,7 @@ independent from the time-limited trial.
 
 **Why Lakehouse, not Warehouse?** Source is files, transformation is PySpark,
 and the medallion pattern needs raw files plus Delta tables in one item.
-Warehouse is SQL-first; Lakehouse fits file → Spark → Delta → Power BI.
+Warehouse is SQL-first; Lakehouse fits file → Spark → Delta → SQL endpoint → Power BI.
 
 ---
 
@@ -248,12 +251,12 @@ Warehouse is SQL-first; Lakehouse fits file → Spark → Delta → Power BI.
 |---|---|---|
 | Platform | Microsoft Fabric (trial capacity, Central India) | Single SaaS workspace for data + BI |
 | Storage | OneLake + Lakehouse `lh_marketing` | Files landing/reference + Delta Tables |
-| Ingestion | Manual upload today; pipeline Copy from GitHub after push | Raw CSV + assumptions reference file |
+| Ingestion | Manual CSV upload; pipeline Copy assumptions from GitHub | Raw CSV + assumptions reference file |
 | Transformation | Fabric PySpark notebooks | Bronze / Silver / Gold medallion logic |
-| Orchestration | Fabric Data pipeline `pl_marketing` | Bronze → Silver → Gold, high-concurrency session |
+| Orchestration | Fabric Data pipeline `pl_marketing` | Copy → Bronze → Silver → Gold, high-concurrency session |
 | Modelling | Gold star schema (Delta) | Fact + dimensions + DQ summary |
-| Semantic layer | Direct Lake model `sm_marketing` + DAX | Relationships, measures, business logic |
-| Reporting | Power BI (5 pages, custom theme) | Decision-ready campaign analytics |
+| Semantic layer | Import model `sm_marketing` + DAX | SQL endpoint Gold import, relationships, measures, business logic |
+| Reporting | Power BI (6 pages, Emerald/Charcoal theme) | Home + 5 decision pages |
 | Local repo | `uv`, Python 3.12, Git | Scaffold, code copies, docs, version control |
 | Source data | UCI Bank Marketing (CC BY 4.0) | 41,188 contacts, 21 columns |
 
@@ -364,7 +367,7 @@ DAX/report values must match this table once measures are created.
 
 ## 🧮 Semantic model and DAX
 
-**Model:** `sm_marketing` (Direct Lake over Gold tables only —
+**Model:** `sm_marketing` (Import over Gold tables only via SQL analytics endpoint —
 `fact_contact`, `dim_segment`, `dim_month`, `dq_summary`).
 Bronze/Silver/quarantine are never exposed to report users.
 
@@ -387,9 +390,7 @@ Overall Conversion %, Conversion Lift, Previously Contacted,
 Avg Previous Contacts, Avg Duration Min, Target Segment, Priority Contacts,
 Share Of Total Contacts %, Accepted Rows, Rejected Rows.
 
-> ⏳ Status: measures are **specified, not yet created** in the model at
-> documentation time. Create them, then verify headline values against the
-> table above before building report visuals on top.
+> ✅ Status: 20 measures are created in final PBIP model with formats; Desktop refresh verified headline KPI values.
 
 **Target-segment logic:** `Contacts >= 200 && Conversion Lift >= 1.2 &&
 Net Value > 0` → `"Call"`, otherwise `"Review"`. The 200-contact minimum
@@ -415,11 +416,12 @@ No copy-paste header repeated on all pages.
 
 | Page | KPI cards (head) | Slicers | Main visuals |
 |---|---|---|---|
-| 1. Campaign Overview | Contacts, Subscriptions, Conversion Rate %, Net Value, ROI % | Month, Contact Type | Month column+line (Contacts / Conversion), contact-type donut, day-of-week conversion, previous-outcome conversion |
-| 2. Who Responds | Conversion Rate %, Conversion Lift, Priority Contacts, Previously Contacted | Job, Age Group, Education | Job conversion bar, age-group conversion column, education × marital matrix heat map |
-| 3. Call Effort | Total Calls, Calls per Contact, Cost per Subscription, Call Cost | Contact Type, Previous Outcome, Calls | Conversion by calls 1–10 line, contacts by calls column, contact-type economics table |
-| 4. Whom To Call Next | Priority Contacts, Previously Contacted, Avg Previous Contacts, Net Value | Age Group, Job, Marital | Ranked target-segment table (200+ contacts, sorted by lift) with Target Segment flag |
-| 5. Data Quality | Accepted Rows, Rejected Rows, Avg Duration Min, Contacts | Status, Contact Type | Status column, status table, validation-rules and limitations text |
+| 1. Home Dashboard | Contacts, Subscriptions, Conversion Rate %, Net Value | Month, Contact Type | Navigation to 5 pages + summary visuals |
+| 2. Campaign Overview | Contacts, Subscriptions, Conversion Rate %, Net Value, ROI % | Month, Contact Type | Month column+line (Contacts / Conversion), contact-type donut, day-of-week conversion, previous-outcome conversion |
+| 3. Who Responds | Conversion Rate %, Conversion Lift, Priority Contacts, Previously Contacted | Job, Age Group, Education | Job conversion bar, age-group conversion column, education × marital matrix heat map |
+| 4. Call Effort | Total Calls, Calls per Contact, Cost per Subscription, Call Cost | Contact Type, Previous Outcome, Calls | Conversion by calls 1–10 line, contacts by calls column, contact-type economics table |
+| 5. Whom To Call Next | Priority Contacts, Previously Contacted, Avg Previous Contacts, Net Value | Age Group, Job, Marital | Ranked target-segment table (200+ contacts, sorted by lift) with Target Segment flag |
+| 6. Data Quality | Accepted Rows, Rejected Rows, Avg Duration Min, Contacts | Status, Contact Type | Status column, status table, validation-rules and limitations text |
 
 Page notes that must appear in the report:
 
@@ -429,10 +431,7 @@ Page notes that must appear in the report:
 - Data Quality: validation rules, no year/customer ID, contacts are not
   unique customers, no date-trend claim.
 
-> ⏳ Status: report design is **specified, not yet built** at documentation
-> time. Build it from the Direct Lake model, verify Page 1 unfiltered KPI
-> values (41,188 / 4,640 / 11.27% / 176,661 / 46.47%), then capture
-> screenshots before the trial ends.
+> ✅ Status: 6-page report built, Desktop refresh verified unfiltered KPI values (41,188 / 4,640 / 11.27% / 176,661 / 46.47%), published to `ws-marketing` and Data Engineering Portfolio P4. Real screenshots pending.
 
 ---
 
@@ -448,13 +447,15 @@ after they are added. Full instructions: [docs/screenshots/README.md](docs/scree
 | Lakehouse Files + Tables | `docs/screenshots/fabric-02-lakehouse.png` | ⏳ Pending |
 | Pipeline canvas + successful run | `docs/screenshots/fabric-03-pipeline.png` | ⏳ Pending |
 | Semantic model diagram | `docs/screenshots/fabric-04-semantic-model.png` | ⏳ Pending |
-| Report — Campaign Overview | `docs/screenshots/powerbi-01-campaign-overview.png` | ⏳ After report build |
-| Report — Who Responds | `docs/screenshots/powerbi-02-who-responds.png` | ⏳ After report build |
-| Report — Call Effort | `docs/screenshots/powerbi-03-call-effort.png` | ⏳ After report build |
-| Report — Whom To Call Next | `docs/screenshots/powerbi-04-whom-to-call-next.png` | ⏳ After report build |
-| Report — Data Quality | `docs/screenshots/powerbi-05-data-quality.png` | ⏳ After report build |
+| Report — Home Dashboard | `docs/screenshots/powerbi-00-home-dashboard.png` | ⏳ Real capture pending |
+| Report — Campaign Overview | `docs/screenshots/powerbi-01-campaign-overview.png` | ⏳ Real capture pending |
+| Report — Who Responds | `docs/screenshots/powerbi-02-who-responds.png` | ⏳ Real capture pending |
+| Report — Call Effort | `docs/screenshots/powerbi-03-call-effort.png` | ⏳ Real capture pending |
+| Report — Whom To Call Next | `docs/screenshots/powerbi-04-whom-to-call-next.png` | ⏳ Real capture pending |
+| Report — Data Quality | `docs/screenshots/powerbi-05-data-quality.png` | ⏳ Real capture pending |
 
 <!-- After capture, uncomment and keep filenames exact:
+![Home Dashboard](docs/screenshots/powerbi-00-home-dashboard.png)
 ![Campaign Overview](docs/screenshots/powerbi-01-campaign-overview.png)
 ![Who Responds](docs/screenshots/powerbi-02-who-responds.png)
 ![Call Effort](docs/screenshots/powerbi-03-call-effort.png)
@@ -477,26 +478,22 @@ Full click-by-click rebuild: [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md
 4. Create notebooks `01_bronze`, `02_silver`, `03_gold`; attach
    `lh_marketing` as default lakehouse; paste code from `notebooks/`.
 5. Run each notebook once; verify counts (41,188 / 41,188+0 / 926, 12, 41,188, 2).
-6. Build pipeline `pl_marketing`: bronze → silver → gold, On-success arrows,
+6. Build pipeline `pl_marketing`: Copy assumptions from GitHub → bronze → silver → gold, On-success arrows,
    high concurrency ON, session tag `marketing_medallion` on all activities.
-7. Run full pipeline; verify all three activities succeed.
-8. Create Direct Lake model `sm_marketing` from the four Gold tables;
+7. Run full pipeline; verify Copy + all three notebook activities succeed.
+8. Open final PBIP Import model `sm_marketing`; configure SQL endpoint parameters for the four Gold tables;
    add relationships; sort `month_name` by `month_no`.
 9. Create the 20 DAX measures; verify headline values.
-10. Build the 5-page report with `powerbi/theme.json`; verify KPI values.
-11. Capture screenshots; commit phasewise; push to GitHub.
-12. After push, add pipeline Copy activity from GitHub raw
-    `config/assumptions.csv` URL → `Files/reference/assumptions.csv`,
-    rerun full pipeline, confirm Gold counts unchanged.
+10. Open/build the 6-page report with `powerbi/theme.json`; verify KPI values.
+11. Capture real screenshots; commit phasewise; push to GitHub.
+12. Pipeline Copy activity from GitHub raw `config/assumptions.csv` URL → `Files/reference/assumptions.csv` is implemented; rerun full pipeline and confirm Gold counts unchanged for final proof screenshot.
 
 ### Refresh after new data
 
 1. Replace/upload the new CSV in `Files/landing` (same filename/schema).
 2. Run pipeline `pl_marketing` once (entire pipeline, not from a failed step).
 3. Confirm notebook counts and Gold row counts.
-4. Direct Lake needs no Import refresh; reopen/refresh the report and
-   confirm KPI values moved as expected. If model metadata looks stale,
-   refresh the semantic model / SQL endpoint metadata in Fabric.
+4. Refresh Import semantic model in Power BI Service (credentials Organizational) and confirm KPI values moved as expected.
 5. Do not run notebooks manually in parallel with the pipeline on trial
    capacity — idle Spark sessions cause `TooManyRequestsForCapacity`.
 
@@ -554,7 +551,7 @@ marketing-analytics-fabric/
 ├── .python-version                # 3.12
 ├── .gitignore
 ├── config/
-│   └── assumptions.csv            # illustrative cost/value (hosted on GitHub after push)
+│   └── assumptions.csv            # illustrative cost/value (hosted on GitHub, copied by pipeline)
 ├── notebooks/
 │   ├── 01_bronze.py               # Fabric Bronze notebook code copy
 │   ├── 02_silver.py               # Fabric Silver + quarantine code copy
@@ -580,7 +577,7 @@ it to Lakehouse Files. Only the small made-up `assumptions.csv` is versioned.
 
 **30-second pitch:** “Your campaign data lands in a Fabric Lakehouse, moves
 through Bronze, Silver and Gold with data-quality quarantine, and feeds a
-Direct Lake Power BI report that shows which segments respond, what call
+Power BI report that shows which segments respond, what call
 effort costs, and exactly whom to call next — with every number traceable
 back to a tested transformation.”
 
@@ -588,8 +585,8 @@ back to a tested transformation.”
 
 - Lakehouse + medallion layers they own in their Fabric workspace
 - Orchestrated pipeline with scheduling option
-- Star schema + Direct Lake semantic model with documented DAX
-- Five-page decision report with target-segment ranking
+- Star schema + Import semantic model with documented DAX
+- Six-page decision report with target-segment ranking
 - Rebuild documentation, assumptions register and limitations in writing
 
 **Honest boundaries:** client owns the Fabric capacity/workspace and data;
@@ -653,4 +650,4 @@ Images below are design previews, not live Power BI screenshots. Capture real Se
 - `duration_sec` is known only after a call; never use it to choose whom to call (leakage).
 - Source has no year and no customer ID: count contacts, not unique customers; month is calendar month only.
 - Small segments are unstable; target logic keeps 200-contact minimum, lift ≥1.2, net value >0.
-- Real screenshots, GitHub push, and pipeline Copy from GitHub raw URL remain pending owner actions.
+- GitHub push done and pipeline Copy implemented. Real screenshots and Copy full-rerun green proof screenshot remain pending.
